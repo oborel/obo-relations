@@ -669,6 +669,7 @@ Declaration(AnnotationProperty(obo:IAO_0000589))
 Declaration(AnnotationProperty(obo:IAO_0100001))
 Declaration(AnnotationProperty(obo:OMO_0002000))
 Declaration(AnnotationProperty(obo:RO_0001900))
+Declaration(AnnotationProperty(obo:RO_0002031))
 Declaration(AnnotationProperty(obo:RO_0002161))
 Declaration(AnnotationProperty(obo:RO_0002171))
 Declaration(AnnotationProperty(obo:RO_0002172))
@@ -770,6 +771,18 @@ AnnotationAssertion(obo:IAO_0000115 obo:RO_0001900 "An assertion that holds betw
 AnnotationAssertion(rdfs:label obo:RO_0001900 "temporal interpretation")
 AnnotationAssertion(rdfs:seeAlso obo:RO_0001900 <http://purl.obolibrary.org/obo/ro/docs/temporal-semantics/>)
 SubAnnotationPropertyOf(obo:RO_0001900 obo:RO_0002422)
+
+# Annotation Property: obo:RO_0002031 (has cell type marker set)
+
+AnnotationAssertion(obo:IAO_0000112 obo:RO_0002031 "'Lamp5-like Egln3_1 primary motor cortex GABAergic interneuron (Mus musculus)' 'has cell type marker set' 'NS forest marker set of Lamp5-like Egln3_1 MOp (Mouse)'")
+AnnotationAssertion(obo:IAO_0000115 obo:RO_0002031 "An annotation relation that applies between a cell type and a set of markers that can be used to uniquely identify that cell type.")
+AnnotationAssertion(obo:IAO_0000116 obo:RO_0002031 "C has_cell_type_marker_set y iff: C is a cell type and y is a collection of genes or proteins whose expression is sufficient to distinguish cell type C from most or all other cell types.")
+AnnotationAssertion(obo:IAO_0000117 obo:RO_0002031 <https://orcid.org/0000-0002-7073-9172>)
+AnnotationAssertion(obo:IAO_0000232 obo:RO_0002031 "This relation is not meant for cases where set of genes/proteins are only useful as markers in some specific context - e.g. in some specific location. In these cases it is recommended to make a more specific cell class restricted to the relevant context.")
+AnnotationAssertion(obo:IAO_0000233 obo:RO_0002031 "https://github.com/oborel/obo-relations/issues/823"^^xsd:anyURI)
+AnnotationAssertion(rdfs:comment obo:RO_0002031 "This is an annotation property, so marker sets asserted using it are not inherited by subclasses of the annotated cell type. This is intended: a marker set that distinguishes a cell type from other cell types does not generally apply to its subtypes. This annotation property is preferred over the object property 'has characterizing marker set' (RO:0015004). For positive assertions about gene or protein expression that cover all members/subtypes of a class, please use 'expresses' (RO:0002292), 'has part' (BFO:0000051) or a subproperty such as 'has plasma membrane part' (RO:0002104).")
+AnnotationAssertion(rdfs:label obo:RO_0002031 "has cell type marker set"@en)
+AnnotationAssertion(rdfs:seeAlso obo:RO_0002031 obo:RO_0015004)
 
 # Annotation Property: obo:RO_0002161 (never in taxon)
 
@@ -6600,9 +6613,11 @@ AnnotationAssertion(obo:IAO_0000112 obo:RO_0015004 "transcriptomically defined c
 AnnotationAssertion(obo:IAO_0000115 obo:RO_0015004 "A relation that applies between a cell type and a set of markers that can be used to uniquely identify that cell type.")
 AnnotationAssertion(obo:IAO_0000116 obo:RO_0015004 "C has_characterizing_marker_set y iff: C is a cell type and y is a collection of genes or proteins whose expression is sufficient to distinguish cell type C from most or all other cell types.")
 AnnotationAssertion(obo:IAO_0000232 obo:RO_0015004 "This relation is not meant for cases where set of genes/proteins are only useful as markers in some specific context - e.g. in some specific location. In these cases it is recommended to make a more specific cell class restricted to the relevant context.")
+AnnotationAssertion(obo:IAO_0000233 obo:RO_0015004 "https://github.com/oborel/obo-relations/issues/823"^^xsd:anyURI)
 AnnotationAssertion(terms:contributor obo:RO_0015004 <https://orcid.org/0000-0001-7258-9596>)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:RO_0015004 "has marker gene combination")
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:RO_0015004 "has marker signature set")
+AnnotationAssertion(rdfs:comment obo:RO_0015004 "Consider this relation deprecated. The annotation property 'has cell type marker set' (RO:0002031) is preferred, and this relation may be obsoleted in future. Because this is an object property, marker sets asserted with it are inherited by all subclasses of the annotated cell type. For positive assertions about gene or protein expression that cover all members/subtypes of a class, please use 'expresses' (RO:0002292), 'has part' (BFO:0000051) or a subproperty such as 'has plasma membrane part' (RO:0002104).")
 AnnotationAssertion(rdfs:label obo:RO_0015004 "has characterizing marker set")
 ObjectPropertyDomain(obo:RO_0015004 obo:CL_0000000)
 
