@@ -670,6 +670,7 @@ Declaration(AnnotationProperty(obo:IAO_0100001))
 Declaration(AnnotationProperty(obo:OMO_0002000))
 Declaration(AnnotationProperty(obo:RO_0001900))
 Declaration(AnnotationProperty(obo:RO_0002031))
+Declaration(AnnotationProperty(obo:RO_0002032))
 Declaration(AnnotationProperty(obo:RO_0002161))
 Declaration(AnnotationProperty(obo:RO_0002171))
 Declaration(AnnotationProperty(obo:RO_0002172))
@@ -782,6 +783,36 @@ AnnotationAssertion(obo:IAO_0000233 obo:RO_0002031 "https://github.com/oborel/ob
 AnnotationAssertion(rdfs:comment obo:RO_0002031 "Marker sets are almost always relative to some context - typically an anatomical context (whole body context is rare except in embryos). Recording this context on marker sets that are targets (subjects) of axioms recorded using this  property is therefore strongly encouraged.  This is an annotation property, so marker sets asserted using it are not inherited by subclasses of the annotated cell type. This is intended: a marker set that distinguishes a cell type from other cell types does not distinguish between its subtypes. In some cases, sets of markers that can identify a cell type with high confidence are not even expressed in rare subtypes. This annotation property is preferred over the object property 'has characterizing marker set' (RO:0015004). For positive assertions about gene or protein expression that cover all members/subtypes of a class, please use 'expresses' (RO:0002292), 'has part' (BFO:0000051) or a subproperty such as 'has plasma membrane part' (RO:0002104).")
 AnnotationAssertion(rdfs:label obo:RO_0002031 "has cell type marker set"@en)
 AnnotationAssertion(rdfs:seeAlso obo:RO_0002031 obo:RO_0015004)
+
+# Annotation Property: obo:RO_0002032 (lacks part)
+
+AnnotationAssertion(obo:IAO_0000112 obo:RO_0002032 "'enucleate erythrocyte' 'lacks part' nucleus")
+AnnotationAssertion(obo:IAO_0000115 obo:RO_0002032 "X lacks part Y if and only if X and Y are classes, and no instance of X has part some instance of Y. Note that this is a shortcut relation between classes, and should be used as an annotation assertion that is expanded to a negated existential restriction on 'has part'.")
+AnnotationAssertion(obo:IAO_0000117 obo:RO_0002032 <https://orcid.org/0000-0002-7073-9172>)
+AnnotationAssertion(obo:IAO_0000425 obo:RO_0002032 "Class: ?X SubClassOf: not (BFO_0000051 some ?Y)")
+AnnotationAssertion(obo:OMO_0002000 obo:RO_0002032 "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX has_part: <http://purl.obolibrary.org/obo/BFO_0000051>
+PREFIX lacks_part: <http://purl.obolibrary.org/obo/RO_0002032>
+CONSTRUCT {
+  has_part: a owl:ObjectProperty .
+  ?x rdfs:subClassOf [
+    a owl:Class ;
+    owl:complementOf [
+      a owl:Restriction ;
+      owl:onProperty has_part: ;
+      owl:someValuesFrom ?y
+    ]
+  ] .
+}
+WHERE {
+  ?x lacks_part: ?y .
+}")
+AnnotationAssertion(rdfs:comment obo:RO_0002032 "As 'has part' is used here without temporal qualification, X lacks part Y implies that no instance of X ever has a Y as part. Where a part is lost during development (e.g. nucleus in mammalian erythrocytes) the subject class should be restricted to the stage lacking the part.")
+AnnotationAssertion(rdfs:comment obo:RO_0002032 "An alternative to this macro is the PATO 'shunt' pattern, in which lacking a particular type of part is treated as a quality borne by the entity, e.g. a cell that bears 'anucleate' (PATO:0001405). With this pattern, expansion to the true negation comes from a GCI in the optionally imported PATO extension (http://purl.obolibrary.org/obo/pato/components/pato_ext.owl): (cell and not ('has part' some nucleus)) EquivalentTo (cell and 'bearer of' some anucleate). Ontologies that do not import this extension get only the weaker, non-negated quality assertion. 'lacks part' can be used where a direct negative assertion is wanted without depending on PATO.")
+AnnotationAssertion(rdfs:label obo:RO_0002032 "lacks part"@en)
+AnnotationAssertion(rdfs:seeAlso obo:RO_0002032 "https://github.com/pato-ontology/pato/blob/master/src/ontology/components/pato_ext.owl"^^xsd:anyURI)
+SubAnnotationPropertyOf(obo:RO_0002032 obo:RO_0002420)
 
 # Annotation Property: obo:RO_0002161 (never in taxon)
 
